@@ -1,0 +1,1 @@
+/Users/duran/Projects/www/python/BookDog-backend/.ia/steering-docs/standards.md
