@@ -25,3 +25,8 @@ Definir las normas de desarrollo para asegurar la consistencia, calidad y manten
 * Separación clara entre Modelos SQLAlchemy (`models/`), Esquemas Pydantic (`schemas/`) y Lógica CRUD (`crud/`).
 * Manejo adecuado de excepciones HTTP (`HTTPException`) y códigos de estado correctos (`200 OK`, `201 Created`, `404 Not Found`, etc.).
 * Tipado estricto con Python `typing` en todas las funciones y endpoints.
+
+## Política de Paginación y Respuestas Listadas (Endpoints GET)
+* **Ausencia de Paginación en Endpoints GET:** Al tratarse de una aplicación de uso personal enfocado a un único usuario (`owner = "1"`) con un volumen histórico y proyectado de registros muy acotado (típicamente por debajo de los 5,000 registros), los endpoints de consulta devuelven listas JSON completas sin paginación.
+* **Justificación y Límites:** Esto simplifica la arquitectura Local-First y la sincronización por lotes (*batch sync*). El límite práctico superior sin comprometer el rendimiento en memoria de dispositivos móviles es de aproximadamente 5,000 a 10,000 registros.
+
