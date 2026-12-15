@@ -23,6 +23,14 @@ def normalize_author(author: str) -> str:
     author_mapping = {
         "Philip K, Dick": "Philip K. Dick",
         "Philip Dick": "Philip K. Dick",
+        "Wells, H. G.": "H. G. Wells",
+        "Wells, H. G": "H. G. Wells",
+        "H.G. Wells": "H. G. Wells",
+        "H. G. Wells": "H. G. Wells",
+        "Kurt Vonnegut Jr.": "Kurt Vonnegut",
+        "Kurt Vonnegut Jr": "Kurt Vonnegut",
+        "Kurt Vonnegut": "Kurt Vonnegut",
+        "Heinrich Heinr": "Heinrich Heine",
     }
     
     if cleaned in author_mapping:
@@ -36,7 +44,23 @@ def normalize_title(title: str) -> str:
     """Normaliza títulos de libros."""
     if not title:
         return "Sin título"
-    return re.sub(r'\s+', ' ', title.strip())
+    
+    cleaned = title.strip()
+    
+    # Mapeo de normalización específica para títulos con errores en el histórico
+    title_mapping = {
+        "2br02b": "2 B R 0 2 B",
+        "2 B R 0 2 B": "2 B R 0 2 B",
+        "Interpretation de la idea de Dios en Berkeley": "Interpretación de la idea de Dios en Berkeley",
+        "la filosofía": "La filosofía",
+        "AEpyornis island": "Aepyornis island",
+    }
+    
+    if cleaned in title_mapping:
+        return title_mapping[cleaned]
+    
+    return re.sub(r'\s+', ' ', cleaned)
+
 
 
 def parse_date(date_str: str | None) -> date | None:
@@ -142,7 +166,7 @@ def main():
                 existing_reading.finished_on = finished_on
                 existing_reading.reading_status = reading_status
                 existing_reading.updated_at = updated_at
-                existing_reading.sync_status = "synced"
+                existing_reading.sync_status = "pending"
                 updated_count += 1
             else:
                 new_reading = ReadingModel(
@@ -156,7 +180,7 @@ def main():
                     reading_status=reading_status,
                     created_at=created_at,
                     updated_at=updated_at,
-                    sync_status="synced",
+                    sync_status="pending",
                     is_deleted=False
                 )
                 db.add(new_reading)
