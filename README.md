@@ -29,7 +29,7 @@ El sistema soporta un mecanismo de selección híbrida y dinámica para alternar
 Variables esperadas en el archivo `.env`:
 ```env
 USE_CLOUD_DB=false
-DATABASE_URL=postgresql+psycopg2://postgres18:contraseña@127.0.0.1:5432/bookdog
+DATABASE_URL=postgresql+psycopg://db_user:db_pass@127.0.0.1:5432/db_name
 CLOUD_DATABASE_URL_POOLED=postgresql://... (Connection string del proveedor en la nube con ?sslmode=require)
 ```
 
