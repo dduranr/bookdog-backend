@@ -6,7 +6,14 @@ Configuración y reglas de buenas prácticas para la interacción con la base de
 ## Estructura de Gobernanza
 * **Nota importante:** Todos los archivos de reglas y gobernanza ubicados en `.clinerules/` son enlaces simbólicos que apuntan directamente a los archivos fuente correspondientes dentro de la carpeta `.ia/steering-docs/`. Por lo tanto, cualquier modificación en la gobernanza debe realizarse exclusivamente en los archivos fuente ubicados en `.ia/steering-docs/`.
 
-## Entorno y Contenedor PostgreSQL
+## Entorno Híbrido: Selección Dinámica (Local vs. Cloud / Neon.com)
+El sistema permite alternar de forma transparente entre la base de datos PostgreSQL local y la base de datos en la nube (Neon.com) mediante la configuración del archivo `.env`:
+
+* **Bandera de control:** `USE_CLOUD_DB` (`true` para la nube, `false` para local).
+* **Comportamiento en `app/core/config.py`:**
+  - Si `USE_CLOUD_DB=true`, se activa la cadena de conexión optimizada para la nube (`CLOUD_DATABASE_URL_POOLED` / `CLOUD_DATABASE_URL`).
+  - Si `USE_CLOUD_DB=false`, se utiliza por defecto la base de datos local (`DATABASE_URL`).
+
 * **Runtime:** macOS con Colima
 * **Comando de arranque:** 
   ```bash
