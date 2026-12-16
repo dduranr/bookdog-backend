@@ -6,8 +6,8 @@ Configuración y reglas de buenas prácticas para la interacción con la base de
 ## Estructura de Gobernanza
 * **Nota importante:** Todos los archivos de reglas y gobernanza ubicados en `.clinerules/` son enlaces simbólicos que apuntan directamente a los archivos fuente correspondientes dentro de la carpeta `.ia/steering-docs/`. Por lo tanto, cualquier modificación en la gobernanza debe realizarse exclusivamente en los archivos fuente ubicados en `.ia/steering-docs/`.
 
-## Entorno Híbrido: Selección Dinámica (Local vs. Cloud / Neon.com)
-El sistema permite alternar de forma transparente entre la base de datos PostgreSQL local y la base de datos en la nube (Neon.com) mediante la configuración del archivo `.env`:
+## Entorno Híbrido: Selección Dinámica (Local vs. Cloud / Neon.com u otro proveedor)
+El sistema permite alternar de forma transparente entre la base de datos PostgreSQL local y una base de datos en la nube (como **Neon.com** o cualquier otro proveedor compatible con PostgreSQL) mediante la configuración del archivo `.env`:
 
 * **Bandera de control:** `USE_CLOUD_DB` (`true` para la nube, `false` para local).
 * **Comportamiento en `app/core/config.py`:**
