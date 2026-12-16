@@ -1,0 +1,59 @@
+# BookDog Backend API
+
+Backend oficial en Python (FastAPI + SQLAlchemy + Pydantic v2) para **BookDog**, una aplicación móvil personal orientada a la gestión y análisis de hábitos de lectura bajo un paradigma **Local-First** y sincronización remota con PostgreSQL.
+
+## Stack Tecnológico y Arquitectura
+* **Framework Web:** FastAPI (Python 3.11+)
+* **ORM:** SQLAlchemy (con control explícito de sesiones y transacciones)
+* **Validación de Datos:** Pydantic v2
+* **Base de Datos:** PostgreSQL 18 (ejecutándose en contenedor Docker / Colima)
+* **Migraciones:** Alembic
+
+## Estructura del Proyecto
+* `app/`: Código fuente principal de la aplicación FastAPI.
+  * `api/`: Routers y endpoints REST (v1, salud del sistema, etc.).
+  * `core/`: Configuración, conexión y gestión de la base de datos (`database.py`, `config.py`).
+  * `models/`: Modelos ORM de SQLAlchemy (`readings`).
+  * `schemas/`: Esquemas Pydantic para validación y serialización de datos de entrada/salida.
+  * `crud/`: Capa de acceso a datos y operaciones de negocio.
+* `scripts/`: Herramientas auxiliares y scripts de carga idempotente (`load_readings.py` y el histórico legacy `readings-history.json`).
+* `tests/`: Pruebas unitarias e integración con `pytest` (`test_reading.py`).
+* `alembic/`: Control de versiones y migraciones de base de datos.
+
+## Guía de Configuración y Arranque
+
+1. **Clonar e iniciar el entorno virtual:**
+   ```bash
+   python3.11 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+2. **Iniciar PostgreSQL (vía Colima / Docker):**
+   ```bash
+   colima start --cpu 4 --memory 4
+   docker ps
+   ```
+
+3. **Aplicar Migraciones de Base de Datos (Alembic):**
+   ```bash
+   alembic upgrade head
+   ```
+
+4. **Ejecutar Carga Idempotente de Datos Históricos:**
+   ```bash
+   PYTHONPATH=. python3 scripts/load_readings.py
+   ```
+
+5. **Arrancar la Aplicación en Modo Desarrollo:**
+   ```bash
+   fastapi dev app/main.py
+   ```
+   *(O usando Uvicorn directamente: `uvicorn app.main:app --reload`)*
+
+## Ejecución de Pruebas Unitarias
+Las pruebas están diseñadas para ejecutarse contra la base de datos PostgreSQL real configurada en el entorno:
+```bash
+source venv/bin/activate
+PYTHONPATH=. pytest -v
+```

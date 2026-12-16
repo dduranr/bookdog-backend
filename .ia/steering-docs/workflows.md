@@ -28,9 +28,12 @@ Instrucciones operativas para la gestión del entorno de desarrollo, ejecución 
      ```bash
      PYTHONPATH=. pytest
      ```
-* **Casos de prueba implementados (`tests/test_customer.py`):**
-  - `test_create_customer`: Verifica la creación exitosa de un cliente a través del endpoint `POST /customers`, validando el código de respuesta HTTP `201 Created`, la serialización correcta del esquema y que el estado por defecto sea `PENDING`.
-  - `test_create_customer_duplicate_email`: Verifica que al intentar registrar un cliente con un correo electrónico duplicado, la API retorne correctamente un código HTTP `400 Bad Request` controlado mediante `HTTPException`.
+* **Casos de prueba implementados (`tests/test_reading.py`):**
+  - `test_health_check`: Comprueba el estado de salud del sistema y la conectividad contra la base de datos PostgreSQL mediante el endpoint `/health`.
+  - `test_create_reading`: Verifica la creación exitosa de una lectura a través de `POST /readings`, validando el código de respuesta HTTP `201 Created`, la serialización correcta del esquema y que el estado por defecto sea `pending`.
+  - `test_get_readings_list`: Comprueba la recuperación de todas las lecturas y el filtrado opcional por título y autor.
+  - `test_get_reading_by_id_and_update`: Valida la consulta de una lectura específica por su UUID y su actualización parcial mediante `PATCH /readings/{id}/status`.
+  - `test_sync_readings_batch`: Comprueba el proceso de sincronización por lotes (`Last-Write-Wins`) a través de `POST /readings/sync/batch`.
 
 ## Gestión de Migraciones (Alembic)
 * Crear una nueva migración:
