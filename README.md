@@ -20,19 +20,34 @@ Backend oficial en Python (FastAPI + SQLAlchemy + Pydantic v2) para **BookDog**,
 * `tests/`: Pruebas unitarias e integración con `pytest` (`test_reading.py`).
 * `alembic/`: Control de versiones y migraciones de base de datos.
 
-## Selección Dinámica de Base de Datos (Local vs. Cloud / Neon.com)
-El sistema soporta un mecanismo de selección híbrida y dinámica para alternar entre una base de datos PostgreSQL local (desarrollo/pruebas) y una base de datos en la nube (Neon.com) mediante la variable de entorno `USE_CLOUD_DB`:
+## Selección Dinámica de Base de Datos (Local vs. Cloud / Neon.com u otro proveedor)
+El sistema soporta un mecanismo de selección híbrida y dinámica para alternar entre una base de datos PostgreSQL local (desarrollo/pruebas) y una base de datos en la nube (como **Neon.com** o cualquier otro proveedor compatible con PostgreSQL) mediante la variable de entorno `USE_CLOUD_DB`:
 
 - **Modo Local (`USE_CLOUD_DB=false`)**: La aplicación utiliza la URL definida en `DATABASE_URL` apuntando al contenedor local de PostgreSQL.
-- **Modo Cloud / Nube (`USE_CLOUD_DB=true`)**: La aplicación evalúa la variable `CLOUD_DATABASE_URL_POOLED` (o `CLOUD_DATABASE_URL`) apuntando a Neon.com con soporte cifrado SSL obligatorio.
+- **Modo Cloud / Nube (`USE_CLOUD_DB=true`)**: La aplicación evalúa la variable `CLOUD_DATABASE_URL_POOLED` (o `CLOUD_DATABASE_URL`) apuntando al proveedor en la nube (por ejemplo, Neon.com, AWS RDS, Supabase, etc.), habitualmente con soporte cifrado SSL obligatorio (`?sslmode=require`).
 
 Variables esperadas en el archivo `.env`:
 ```env
 USE_CLOUD_DB=false
 DATABASE_URL=postgresql+psycopg2://postgres18:contraseña@127.0.0.1:5432/bookdog
-CLOUD_DATABASE_URL_POOLED=postgresql://... (Neon connection string con ?sslmode=require)
+CLOUD_DATABASE_URL_POOLED=postgresql://... (Connection string del proveedor en la nube con ?sslmode=require)
 ```
 
+
+## Guía de Configuración y Arranque
+
+1. **Configurar el archivo de entorno (`.env`):**
+   Copia el archivo de plantilla `.env.example` y renómbralo a `.env`, reemplazando los valores predeterminados con tus propias credenciales (locales o de cualquier proveedor de PostgreSQL como Neon.com):
+   ```bash
+   cp .env.example .env
+   ```
+
+2. **Clonar e iniciar el entorno virtual:**
+   ```bash
+   python3.11 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   ```
 
 1. **Clonar e iniciar el entorno virtual:**
    ```bash
