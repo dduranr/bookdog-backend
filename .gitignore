@@ -229,3 +229,4 @@ pyrightconfig.json
 
 
 *.code-workspace
+.vscode/

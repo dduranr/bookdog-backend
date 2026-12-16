@@ -20,7 +20,19 @@ Backend oficial en Python (FastAPI + SQLAlchemy + Pydantic v2) para **BookDog**,
 * `tests/`: Pruebas unitarias e integración con `pytest` (`test_reading.py`).
 * `alembic/`: Control de versiones y migraciones de base de datos.
 
-## Guía de Configuración y Arranque
+## Selección Dinámica de Base de Datos (Local vs. Cloud / Neon.com)
+El sistema soporta un mecanismo de selección híbrida y dinámica para alternar entre una base de datos PostgreSQL local (desarrollo/pruebas) y una base de datos en la nube (Neon.com) mediante la variable de entorno `USE_CLOUD_DB`:
+
+- **Modo Local (`USE_CLOUD_DB=false`)**: La aplicación utiliza la URL definida en `DATABASE_URL` apuntando al contenedor local de PostgreSQL.
+- **Modo Cloud / Nube (`USE_CLOUD_DB=true`)**: La aplicación evalúa la variable `CLOUD_DATABASE_URL_POOLED` (o `CLOUD_DATABASE_URL`) apuntando a Neon.com con soporte cifrado SSL obligatorio.
+
+Variables esperadas en el archivo `.env`:
+```env
+USE_CLOUD_DB=false
+DATABASE_URL=postgresql+psycopg2://postgres18:contraseña@127.0.0.1:5432/bookdog
+CLOUD_DATABASE_URL_POOLED=postgresql://... (Neon connection string con ?sslmode=require)
+```
+
 
 1. **Clonar e iniciar el entorno virtual:**
    ```bash
