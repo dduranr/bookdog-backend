@@ -10,6 +10,9 @@ Este documento define la estructura y componentes del proyecto basado en Python,
 * **Validación de Datos:** Pydantic v2
 * **Base de Datos:** PostgreSQL
 
+## Versionado de la API (API Versioning)
+Todos los endpoints principales de la aplicación exponen su ruta prefijada con la versión de la API correspondiente (por defecto `/api/v1`). Este prefijo se gestiona de forma centralizada mediante la configuración en `app/core/config.py` (`API_V1_STR`), facilitando la introducción futura de nuevas versiones (como `/api/v2`) sin modificar el código interno de los routers.
+
 ## Estructura del Proyecto
 * `app/`: Directorio principal de la aplicación FastAPI.
   * `api/`: Routers y endpoints de la API (v1, etc.).

@@ -30,9 +30,11 @@ def clean_database():
         db.close()
 
 
+from app.core.config import API_V1_STR
+
 def test_health_check():
     """Verifica el endpoint de salud del sistema contra PostgreSQL."""
-    response = client.get("/health")
+    response = client.get(f"{API_V1_STR}/health")
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "ok"
@@ -50,7 +52,7 @@ def test_create_reading():
         "reading_status": "completed",
         "sync_status": "pending"
     }
-    response = client.post("/readings", json=payload)
+    response = client.post(f"{API_V1_STR}/readings", json=payload)
     assert response.status_code == 201
     data = response.json()
     assert data["title"] == "Fahrenheit 451"
@@ -62,14 +64,14 @@ def test_create_reading():
 
 def test_get_readings_list():
     """Verifica la obtención de la lista de lecturas y los filtros opcionales."""
-    client.post("/readings", json={
+    client.post(f"{API_V1_STR}/readings", json={
         "title": "Libro A",
         "author": "Autor A",
         "format": 1,
         "language": "es",
         "started_on": "2026-01-01"
     })
-    client.post("/readings", json={
+    client.post(f"{API_V1_STR}/readings", json={
         "title": "Libro B",
         "author": "Autor B",
         "format": 2,
@@ -77,12 +79,12 @@ def test_get_readings_list():
         "started_on": "2026-02-01"
     })
 
-    response = client.get("/readings")
+    response = client.get(f"{API_V1_STR}/readings")
     assert response.status_code == 200
     data = response.json()
     assert len(data) >= 2
 
-    response_filter = client.get("/readings?title=Libro%20A")
+    response_filter = client.get(f"{API_V1_STR}/readings?title=Libro%20A")
     assert response_filter.status_code == 200
     filtered_data = response_filter.json()
     assert len(filtered_data) == 1
@@ -91,7 +93,7 @@ def test_get_readings_list():
 
 def test_get_reading_by_id_and_update():
     """Verifica la consulta por ID y la actualización parcial (PATCH)."""
-    create_res = client.post("/readings", json={
+    create_res = client.post(f"{API_V1_STR}/readings", json={
         "title": "Dune",
         "author": "Frank Herbert",
         "format": 2,
@@ -100,11 +102,11 @@ def test_get_reading_by_id_and_update():
     })
     reading_id = create_res.json()["id"]
 
-    get_res = client.get(f"/readings/{reading_id}")
+    get_res = client.get(f"{API_V1_STR}/readings/{reading_id}")
     assert get_res.status_code == 200
     assert get_res.json()["title"] == "Dune"
 
-    patch_status_res = client.patch(f"/readings/{reading_id}/status", json={
+    patch_status_res = client.patch(f"{API_V1_STR}/readings/{reading_id}/status", json={
         "reading_status": "completed",
         "finished_on": "2026-03-15"
     })
@@ -134,10 +136,10 @@ def test_sync_readings_batch():
             }
         ]
     }
-    response = client.post("/readings/sync/batch", json=batch_payload)
+    response = client.post(f"{API_V1_STR}/readings/sync/batch", json=batch_payload)
     assert response.status_code == 200
     assert response.json()["processed_count"] == 1
 
-    get_res = client.get(f"/readings/{item_id}")
+    get_res = client.get(f"{API_V1_STR}/readings/{item_id}")
     assert get_res.status_code == 200
     assert get_res.json()["title"] == "Sincronizado"
