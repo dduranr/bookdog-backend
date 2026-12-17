@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.core.config import API_V1_STR
 from app.api.v1.endpoints.reading import router as reading_router
 from app.api.v1.endpoints.health import router as health_router
 
@@ -22,10 +23,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(reading_router)
-app.include_router(health_router)
+app.include_router(reading_router, prefix=API_V1_STR)
+app.include_router(health_router, prefix=API_V1_STR)
 
 
 @app.get("/")
 def read_root():
     return {"message": "BookDog API"}
+

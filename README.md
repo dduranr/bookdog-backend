@@ -9,6 +9,9 @@ Backend oficial en Python (FastAPI + SQLAlchemy + Pydantic v2) para **BookDog**,
 * **Base de Datos:** PostgreSQL 18 (ejecutándose en contenedor Docker / Colima)
 * **Migraciones:** Alembic
 
+## Arquitectura y Versionado de la API
+* **Prefijo de versión:** Los endpoints de la API están versionados mediante prefijos dinámicos (por defecto `/api/v1/...`), configurados centralmente en `app/core/config.py` a través de `API_V1_STR`. Esto permite futuras evoluciones (v2, v3) de forma transparente sin alterar la lógica de negocio ni requerir cambios complejos en el código.
+
 ## Estructura del Proyecto
 * `app/`: Código fuente principal de la aplicación FastAPI.
   * `api/`: Routers y endpoints REST (v1, salud del sistema, etc.).

@@ -13,6 +13,7 @@ load_dotenv()
 # ==============================================================================
 
 USE_CLOUD_DB = os.getenv("USE_CLOUD_DB", "false").lower() in ("true", "1", "t", "yes")
+API_V1_STR: str = os.getenv("API_V1_STR", "/api/v1")
 
 LOCAL_DATABASE_URL = os.getenv("DATABASE_URL")
 CLOUD_DATABASE_URL = os.getenv("CLOUD_DATABASE_URL_POOLED", os.getenv("CLOUD_DATABASE_URL"))
