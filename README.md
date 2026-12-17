@@ -49,30 +49,23 @@ CLOUD_DATABASE_URL_POOLED=postgresql://... (Connection string del proveedor en l
    pip install -r requirements.txt
    ```
 
-1. **Clonar e iniciar el entorno virtual:**
-   ```bash
-   python3.11 -m venv venv
-   source venv/bin/activate
-   pip install -r requirements.txt
-   ```
-
-2. **Iniciar PostgreSQL (vía Colima / Docker):**
+3. **Iniciar PostgreSQL (en este ejemplo se hace vía Colima / Docker):**
    ```bash
    colima start --cpu 4 --memory 4
    docker ps
    ```
 
-3. **Aplicar Migraciones de Base de Datos (Alembic):**
+4. **Aplicar Migraciones de Base de Datos (Alembic):**
    ```bash
    alembic upgrade head
    ```
 
-4. **Ejecutar Carga Idempotente de Datos Históricos:**
+5. **Ejecutar Carga Idempotente de Datos Históricos:**
    ```bash
    PYTHONPATH=. python3 scripts/load_readings.py
    ```
 
-5. **Arrancar la Aplicación en Modo Desarrollo:**
+6. **Arrancar la Aplicación en Modo Desarrollo:**
    ```bash
    fastapi dev app/main.py
    ```

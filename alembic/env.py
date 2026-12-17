@@ -5,8 +5,12 @@ from sqlalchemy import engine_from_config, pool
 from sqlalchemy import pool
 from alembic import context
 
-# Carga variables desde .env en el directorio de trabajo actual
-load_dotenv()
+# Carga variables desde .env en el directorio de trabajo actual sobrescribiendo las del sistema
+load_dotenv(override=True)
+
+# Importa DATABASE_URL desde la configuración centralizada de la app (app/core/config.py)
+# para respetar correctamente la selección dinámica (USE_CLOUD_DB).
+from app.core.config import DATABASE_URL as app_database_url
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -17,9 +21,8 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-database_url = os.getenv("DATABASE_URL")
-if database_url:
-    config.set_main_option("sqlalchemy.url", database_url)
+if app_database_url:
+    config.set_main_option("sqlalchemy.url", app_database_url)
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
