@@ -12,6 +12,8 @@ load_dotenv()
 # mediante la variable booleana USE_CLOUD_DB en el archivo .env.
 # ==============================================================================
 
+API_SECRET_KEY: str = os.getenv("API_SECRET_KEY")
+
 USE_CLOUD_DB = os.getenv("USE_CLOUD_DB", "false").lower() in ("true", "1", "t", "yes")
 API_V1_STR: str = os.getenv("API_V1_STR", "/api/v1")
 
