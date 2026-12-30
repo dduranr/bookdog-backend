@@ -1,5 +1,6 @@
 from datetime import date, datetime, timezone
 from app.core.database import Base
+from app.core.constants import SUPPORTED_LANGUAGES
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
@@ -26,7 +27,10 @@ class ReadingModel(Base):
 
     __table_args__ = (
         CheckConstraint("format IN (1, 2)", name="ck_readings_format"),
-        CheckConstraint("language IN ('en', 'es')", name="ck_readings_language"),
+        CheckConstraint(
+            f"language IN ({', '.join([repr(lang) for lang in SUPPORTED_LANGUAGES])})",
+            name="ck_readings_language",
+        ),
         CheckConstraint(
             "reading_status IN ('in_progress', 'completed', 'abandoned', 'paused')",
             name="ck_readings_reading_status",
@@ -64,10 +68,10 @@ class ReadingModel(Base):
         nullable=False,
     )
 
-    # 'en' = inglés, 'es' = español
+    # Códigos ISO de idiomas
     language = Column(
         "language",
-        String(10),
+        String(2),
         nullable=False,
     )
 
