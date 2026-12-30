@@ -19,9 +19,10 @@
 from datetime import date, datetime, timezone
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from app.core.constants import SUPPORTED_LANGUAGES, LANGUAGE_DESCRIPTION
 
 ReadingFormat = Literal[1, 2]
-ReadingLanguage = Literal["en", "es"]
+ReadingLanguage = Literal[*SUPPORTED_LANGUAGES]  # type: ignore[valid-type]
 ReadingStatus = Literal["in_progress", "completed", "abandoned", "paused"]
 SyncStatus = Literal["synced", "pending"]
 
@@ -61,7 +62,7 @@ class ReadingBaseSchema(BaseModel):
     title: str = Field(..., min_length=1, max_length=255, description="Título normalizado del libro")
     author: str = Field(..., min_length=1, max_length=255, description="Nombre normalizado del autor")
     format: ReadingFormat = Field(..., description="1 = físico, 2 = digital")
-    language: ReadingLanguage = Field(..., description="'en' = inglés, 'es' = español")
+    language: ReadingLanguage = Field(..., description=LANGUAGE_DESCRIPTION)
     started_on: date = Field(..., description="Fecha calendario de inicio (YYYY-MM-DD)")
     finished_on: date | None = Field(
         default=None,

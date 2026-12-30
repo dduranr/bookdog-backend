@@ -8,6 +8,7 @@ Create Date: 2026-12-15 12:47:33.515086
 from typing import Sequence, Union
 
 from alembic import op
+from app.core.constants import SUPPORTED_LANGUAGES
 import sqlalchemy as sa
 
 
@@ -26,7 +27,7 @@ def upgrade() -> None:
     sa.Column('title', sa.String(length=255), nullable=False),
     sa.Column('author', sa.String(length=255), nullable=False),
     sa.Column('format', sa.SmallInteger(), nullable=False),
-    sa.Column('language', sa.String(length=10), nullable=False),
+    sa.Column('language', sa.String(length=2), nullable=False),
     sa.Column('started_on', sa.Date(), nullable=False),
     sa.Column('finished_on', sa.Date(), nullable=True),
     sa.Column('reading_status', sa.String(length=20), server_default='in_progress', nullable=False),
@@ -34,7 +35,7 @@ def upgrade() -> None:
     sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False),
     sa.Column('sync_status', sa.String(length=16), server_default='pending', nullable=False),
     sa.Column('is_deleted', sa.Boolean(), server_default='false', nullable=False),
-    sa.CheckConstraint("language IN ('en', 'es')", name='ck_readings_language'),
+    sa.CheckConstraint(f"language IN ({', '.join([repr(lang) for lang in SUPPORTED_LANGUAGES])})", name='ck_readings_language'),
     sa.CheckConstraint("reading_status IN ('in_progress', 'completed', 'abandoned', 'paused')", name='ck_readings_reading_status'),
     sa.CheckConstraint("sync_status IN ('synced', 'pending')", name='ck_readings_sync_status'),
     sa.CheckConstraint('format IN (1, 2)', name='ck_readings_format'),

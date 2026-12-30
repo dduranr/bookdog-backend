@@ -14,14 +14,17 @@ Backend oficial en Python (FastAPI + SQLAlchemy + Pydantic v2) para **BookDog**,
 
 ## Estructura del Proyecto
 * `app/`: Código fuente principal de la aplicación FastAPI.
-  * `api/`: Routers y endpoints REST (v1, salud del sistema, etc.).
-  * `core/`: Configuración, conexión y gestión de la base de datos (`database.py`, `config.py`).
-  * `models/`: Modelos ORM de SQLAlchemy (`readings`).
-  * `schemas/`: Esquemas Pydantic para validación y serialización de datos de entrada/salida.
-  * `crud/`: Capa de acceso a datos y operaciones de negocio.
-* `scripts/`: Herramientas auxiliares y scripts de carga idempotente (`load_readings.py` y el histórico legacy `readings-history.json`).
+  * `api/`: Routers y endpoints REST (`v1/` con endpoints de lectura, salud, sincronización por lotes, etc.).
+  * `core/`: Configuración, conexión, constantes y gestión global de la base de datos (`config.py`, `database.py`, `constants.py`).
+  * `models/`: Modelos ORM de SQLAlchemy (`reading.py`).
+  * `schemas/`: Esquemas Pydantic para validación estricta, tipos (`Literal` multiidioma con soporte para 14 códigos ISO: `en`, `es`, `zh`, `hi`, `ar`, `fr`, `bn`, `pt`, `id`, `ur`, `de`, `ru`, `ja`, `it`) y serialización de datos de entrada/salida (`reading.py`).
+  * `crud/`: Capa de acceso a datos y operaciones de negocio (`reading.py`).
+  * `main.py`: Punto de entrada principal de la aplicación FastAPI.
+* `scripts/`: Herramientas auxiliares y scripts de carga idempotente (`load_readings.py` y el archivo histórico legacy `readings-history.json`).
 * `tests/`: Pruebas unitarias e integración con `pytest` (`test_reading.py`).
-* `alembic/`: Control de versiones y migraciones de base de datos.
+* `alembic/`: Control de versiones y migraciones de base de datos (`env.py`, `versions/`).
+* `requirements.txt`: Dependencias del proyecto Python.
+* `.env.example`: Plantilla de variables de entorno para configuración local o cloud.
 
 ## Selección Dinámica de Base de Datos (Local vs. Cloud / Neon.com u otro proveedor)
 El sistema soporta un mecanismo de selección híbrida y dinámica para alternar entre una base de datos PostgreSQL local (desarrollo/pruebas) y una base de datos en la nube (como **Neon.com** o cualquier otro proveedor compatible con PostgreSQL) mediante la variable de entorno `USE_CLOUD_DB`:
