@@ -77,9 +77,55 @@ CLOUD_DATABASE_URL_POOLED=postgresql://... (Connection string del proveedor en l
    ```
    *(O usando Uvicorn directamente: `uvicorn app.main:app --reload`)*
 
-## Ejecución de Pruebas Unitarias
-Las pruebas están diseñadas para ejecutarse contra la base de datos PostgreSQL real configurada en el entorno:
+## Seguridad y Autenticación por Pre-Shared Key (Bearer Token)
+Para evitar los costos operativos y la complejidad de un sistema completo de autenticación de usuarios (registro, gestión de contraseñas, tokens JWT con expiración, etc.) manteniendo una arquitectura **Local-First** donde los datos de los usuarios se almacenan exclusivamente en SQLite local en sus dispositivos y **únicamente el propietario** puede realizar respaldos en la nube (Neon.com), toda la API está protegida mediante una **Clave Precompartida (*Pre-Shared Key* / *Bearer Token*)**.
+
+### Funcionamiento
+* Todos los endpoints de la API (incluyendo lectura, escritura, sincronización y health checks) requieren obligatoriamente la inclusión de una cabecera HTTP `Authorization` con el prefijo `Bearer`.
+* El servidor valida este token comparándolo de forma segura (prevenientes ataques de temporización con `secrets.compare_digest`) contra la variable de entorno `API_SECRET_KEY`.
+* La aplicación móvil de React Native almacena este secreto de forma segura en `expo-secure-store` tras configurarlo en el dispositivo personal, impidiendo que clientes generales no autorizados consuman recursos de tu base de datos en Neon.
+
+### Generación de un Secret Key Seguro
+Para producción o entornos seguros, puedes generar un token aleatorio, robusto y criptográficamente seguro ejecutando el siguiente comando en tu terminal:
+
 ```bash
-source venv/bin/activate
-PYTHONPATH=. pytest -v
+openssl rand -hex 32
 ```
+Este comando generará una cadena hexadecimal larga (ej. `f4c8b2a1e9...`), la cual deberás configurar en tu archivo `.env` del servidor y registrar en tu dispositivo móvil:
+
+```env
+API_SECRET_KEY=tu_token_generado_con_openssl_rand_hex_32
+```
+
+### Cómo Consumir los Endpoints Protegidos
+Para realizar peticiones HTTP a cualquier endpoint de la API, es necesario enviar la cabecera `Authorization: Bearer <API_SECRET_KEY>`.
+
+#### 1. Obtener la lista de lecturas (`GET /api/v1/readings`)
+```bash
+curl -X 'GET' \
+  'http://localhost:8000/api/v1/readings' \
+  -H 'accept: application/json' \
+  -H 'Authorization: Bearer tu_token_generado_con_openssl_rand_hex_32'
+```
+
+#### 2. Sincronización unidireccional por lotes desde local (SQLite) a cloud (PostgreSQL) (`POST /api/v1/readings/sync`)
+```bash
+curl -X 'POST' \
+  'http://localhost:8000/api/v1/readings/sync' \
+  -H 'accept: application/json' \
+  -H 'Authorization: Bearer tu_token_generado_con_openssl_rand_hex_32' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "items": []
+  }'
+```
+
+#### 3. Verificación de salud del sistema (`GET /api/v1/health`)
+```bash
+curl -X 'GET' \
+  'http://localhost:8000/api/v1/health' \
+  -H 'accept: application/json' \
+  -H 'Authorization: Bearer tu_token_generado_con_openssl_rand_hex_32'
+```
+
+> **Nota interactiva:** Si ejecutas la aplicación en modo desarrollo, puedes acceder a la documentación interactiva en `http://localhost:8000/docs`, hacer clic en el botón **Authorize** e introducir tu `API_SECRET_KEY` para probar todos los endpoints directamente desde Swagger.

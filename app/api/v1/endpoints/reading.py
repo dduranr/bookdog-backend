@@ -87,9 +87,9 @@ def delete_existing_reading(reading_id: str, soft: bool = Query(True), db: Sessi
     return delete_reading(db=db, db_reading=db_reading, soft=soft)
 
 
-@router.post("/sync/batch", status_code=status.HTTP_200_OK)
+@router.post("/sync", status_code=status.HTTP_200_OK)
 def sync_readings_batch(payload: ReadingSyncBatchSchema, db: Session = Depends(get_db)):
-    """Sincroniza un lote de lecturas (Last-Write-Wins)."""
+    """Sincroniza un lote de lecturas de forma unidireccional (Last-Write-Wins) desde local (SQLite) a cloud (PostgreSQL)."""
     processed = 0
     for item in payload.items:
         existing = get_reading_by_id(db=db, reading_id=item.id)
